@@ -1,17 +1,23 @@
 class ApiResponse<T> {
-  final int code;
-  final String message;
+  final String status;
+  final int total;
   final T? data;
 
-  const ApiResponse({this.code = 0, this.message = '', this.data});
+  const ApiResponse({
+    required this.status,
+    required this.total,
+    this.data,
+  });
+
+  bool get isSuccess => status == 'success';
 
   factory ApiResponse.fromJson(
     Map<String, dynamic> json,
     T Function(Object? data) parseData,
   ) {
     return ApiResponse(
-      code: (json['code'] as num?)?.toInt() ?? 0,
-      message: json['message'] as String? ?? '',
+      status: json['status'] as String? ?? '',
+      total: (json['total'] as num?)?.toInt() ?? 0,
       data: json['data'] == null ? null : parseData(json['data']),
     );
   }

@@ -7,6 +7,7 @@ import 'package:alquran_new/core/helpers/responsive_helper.dart';
 import 'package:alquran_new/core/widgets/tap_scale_widget.dart';
 import 'package:alquran_new/development/alquran/screens/alquran_screen_new.dart';
 import 'package:alquran_new/development/dev_alquran/presentation/pages/alquran_page.dart';
+import 'package:alquran_new/development/dev_doa/presentation/pages/doa_page.dart';
 import 'package:alquran_new/development/dzikir/screens/matsurat_screen.dart';
 import 'package:alquran_new/development/masjid_terdekat/presentation/pages/masjid_terdekat_page.dart';
 import 'package:alquran_new/development/murrotal/screens/detail_qari_screen.dart';
@@ -70,11 +71,16 @@ final List<Map<String, dynamic>> menus = [
     "icon": Iconsax.book_1,
     "page": () => const AlquranPage(),
   },
-  {
+  // {
+  //   "title": "Doa",
+  //   "icon": Iconsax.note_1,
+  //   "page": () => const DoaScreen(),
+  //   "binding": DoaBinding(),
+  // },
+   {
     "title": "Doa",
     "icon": Iconsax.note_1,
-    "page": () => const DoaScreen(),
-    "binding": DoaBinding(),
+    "page": () => const DoaPage(),
   },
   {
     "title": "Kiblat",

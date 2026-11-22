@@ -1,6 +1,6 @@
 import 'package:alquran_new/core/constants/app_colors.dart';
 import 'package:alquran_new/core/helpers/helper_functions.dart';
-import 'package:alquran_new/core/services/injection_container.dart';
+import 'package:alquran_new/core/services/dev_alquran_di.dart';
 import 'package:alquran_new/development/dev_alquran/domain/entities/surah.dart';
 import 'package:alquran_new/development/dev_alquran/presentation/bloc/surah_bloc.dart';
 import 'package:alquran_new/development/dev_alquran/presentation/bloc/surah_event.dart';
@@ -22,7 +22,7 @@ class AlquranPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => sl<SurahBloc>()..add(const SurahEvent.fetch()),
+      create: (_) => slDev<SurahBloc>()..add(const SurahEvent.fetch()),
       child: const _AlquranView(),
     );
   }

@@ -1,5 +1,4 @@
 import 'package:alquran_new/core/network/dio_client.dart';
-import 'package:alquran_new/core/services/injection_container.dart';
 import 'package:alquran_new/development/dev_alquran/data/datasources/surah_remote_data_source.dart';
 import 'package:alquran_new/development/dev_alquran/data/local/surah_local_data_source.dart';
 import 'package:alquran_new/development/dev_alquran/data/repositories/surah_repository_impl.dart';
@@ -15,71 +14,71 @@ import 'package:alquran_new/development/dev_doa/domain/repositories/doa_reposito
 import 'package:alquran_new/development/dev_doa/domain/usecases/get_all_doa.dart';
 import 'package:get_it/get_it.dart';
 
-final sl = GetIt.instance;
+final slDev = GetIt.instance;
 
 
 void initDevAlquran() {
-  if (!sl.isRegistered<DioClient>()) {
-    sl.registerLazySingleton(() => DioClient());
+  if (!slDev.isRegistered<DioClient>()) {
+    slDev.registerLazySingleton(() => DioClient());
   }
 
-  if (!sl.isRegistered<SurahRemoteDataSource>()) {
-    sl.registerLazySingleton<SurahRemoteDataSource>(
-      () => SurahRemoteDataSourceImpl(sl()),
+  if (!slDev.isRegistered<SurahRemoteDataSource>()) {
+    slDev.registerLazySingleton<SurahRemoteDataSource>(
+      () => SurahRemoteDataSourceImpl(slDev()),
     );
   }
 
-  if(!sl.isRegistered<SurahLocalDataSource>()) {
-    sl.registerLazySingleton<SurahLocalDataSource> (
+  if(!slDev.isRegistered<SurahLocalDataSource>()) {
+    slDev.registerLazySingleton<SurahLocalDataSource> (
       () => SurahLocalDataSourceImpl()
     );
   }
 
-  if (!sl.isRegistered<SurahRepository>()) {
-    sl.registerLazySingleton<SurahRepository>(() => SurahRepositoryImpl(sl(), sl()));
+  if (!slDev.isRegistered<SurahRepository>()) {
+    slDev.registerLazySingleton<SurahRepository>(() => SurahRepositoryImpl(slDev(), slDev()));
   }
 
 
-  if (!sl.isRegistered<GetAllSurah>()) {
-    sl.registerLazySingleton(() => GetAllSurah(sl()));
+  if (!slDev.isRegistered<GetAllSurah>()) {
+    slDev.registerLazySingleton(() => GetAllSurah(slDev()));
   }
 
-  if (!sl.isRegistered<GetDetailSurah>()) {
-    sl.registerLazySingleton(() => GetDetailSurah(sl()));
+  if (!slDev.isRegistered<GetDetailSurah>()) {
+    slDev.registerLazySingleton(() => GetDetailSurah(slDev()));
   }
 
-  if (!sl.isRegistered<SurahBloc>()) {
-    sl.registerFactory(() => SurahBloc(getAllSurah: sl()));
+  if (!slDev.isRegistered<SurahBloc>()) {
+    slDev.registerFactory(() => SurahBloc(getAllSurah: slDev()));
   }
 
-  if (!sl.isRegistered<DetailSurahBloc>()) {
-    sl.registerFactory(() => DetailSurahBloc(getDetailSurah: sl()));
+  if (!slDev.isRegistered<DetailSurahBloc>()) {
+    slDev.registerFactory(() => DetailSurahBloc(getDetailSurah: slDev()));
   }
 
 
-  if (!sl.isRegistered<DoaRemoteDataSource>()) {
-    sl.registerLazySingleton<DoaRemoteDataSource>(
-      () => DoaRemoteDataSourceImpl(sl()),
+  if (!slDev.isRegistered<DoaRemoteDataSource>()) {
+    slDev.registerLazySingleton<DoaRemoteDataSource>(
+      () => DoaRemoteDataSourceImpl(slDev()),
     );
   }
 
-  // if(!sl.isRegistered<SurahLocalDataSource>()) {
-  //   sl.registerLazySingleton<SurahLocalDataSource> (
+  // if(!slDev.isRegistered<SurahLocalDataSource>()) {
+  //   slDev.registerLazySingleton<SurahLocalDataSource> (
   //     () => SurahLocalDataSourceImpl()
   //   );
   // }
 
-  if (!sl.isRegistered<DoaRepository>()) {
-    sl.registerLazySingleton<DoaRepository>(() => DoaRepositoryImpl(sl(), sl()));
+  if (!slDev.isRegistered<DoaRepository>()) {
+    slDev.registerLazySingleton<DoaRepository>(() => DoaRepositoryImpl(slDev()));
   }
 
 
-  if (!sl.isRegistered<GetAllDoa>()) {
-    sl.registerLazySingleton(() => GetAllDoa(sl()));
+  if (!slDev.isRegistered<GetAllDoa>()) {
+    slDev.registerLazySingleton(() => GetAllDoa(slDev()));
   }
 
-  if (!sl.isRegistered<DoaBloc>()) {
-    sl.registerFactory(() => DoaBloc(getAllDoa: sl()));
+  if (!slDev.isRegistered<DoaBloc>()) {
+    slDev.registerFactory(() => DoaBloc(getAllDoa: slDev()));
   }
 
 }

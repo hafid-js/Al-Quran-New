@@ -7,7 +7,7 @@ import 'package:alquran_new/development/dev_doa/domain/repositories/doa_reposito
 class DoaRepositoryImpl implements DoaRepository {
   final DoaRemoteDataSource _remoteDataSource;
 
-  DoaRepositoryImpl(this._remoteDataSource, Object object);
+  DoaRepositoryImpl(this._remoteDataSource);
 
   @override
   Future<Result<List<Doa>>> getAllDoa() async {

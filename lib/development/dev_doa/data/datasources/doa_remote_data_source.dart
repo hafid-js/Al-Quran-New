@@ -15,23 +15,25 @@ class DoaRemoteDataSourceImpl implements DoaRemoteDataSource {
 
   @override
   Future<Result<List<DoaDto>>> getAllDoa() async {
-    final result = await _client.get(ApiEndpoints.doa);
+    final result = await _client.get(ApiEndpoints.doa, customBaseUrl: ApiEndpoints.baseUrlV1);
 
     return result.when(
       success: (response) {
         try {
           final parsed = ApiResponse<List<DoaDto>>.fromJson(
-            _readBody(response.data),
-            (data) => (data as List)
-                .map(
-                  (e) => DoaDto.fromJson(Map<String, dynamic>.from(e as Map)),
-                )
-                .toList(),
-          );
+  _readBody(response.data),
+  (data) => (data as List)
+      .map(
+        (e) => DoaDto.fromJson(Map<String, dynamic>.from(e as Map)),
+      )
+      .toList(),
+);
 
-          if (parsed.code != 200) {
-            return Failure(parsed.message, statusCode: parsed.code);
-          }
+if (!parsed.isSuccess) {
+  return Failure(
+    parsed.status.isEmpty ? 'Gagal memuat data doa.' : parsed.status,
+  );
+}
 
           return Success(parsed.data ?? const <DoaDto>[]);
         } on FormatException catch (e) {
