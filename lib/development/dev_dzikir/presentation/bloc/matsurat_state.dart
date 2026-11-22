@@ -5,7 +5,7 @@ part 'matsurat_state.freezed.dart';
 
 @freezed
 sealed class MatsuratState with _$MatsuratState {
-  const factory MatsuratState.intial() = MatsuratInitial;
+  const factory MatsuratState.initial() = MatsuratInitial;
 
   const factory MatsuratState.loading() = MatsuratLoading;
 
@@ -14,7 +14,7 @@ sealed class MatsuratState with _$MatsuratState {
     required List<MatsuratItem> items,
     required List<int> counts,
     required int currentIndex,
-  }) = _MatsuratLoaded;
+  }) = MatsuratLoaded;
 
   const factory MatsuratState.failure({required String message}) =
       MatsuratFailure;
