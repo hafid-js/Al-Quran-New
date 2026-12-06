@@ -8,6 +8,7 @@ import 'package:alquran_new/core/widgets/tap_scale_widget.dart';
 import 'package:alquran_new/development/alquran/screens/alquran_screen_new.dart';
 import 'package:alquran_new/development/dev_alquran/presentation/pages/alquran_page.dart';
 import 'package:alquran_new/development/dev_doa/presentation/pages/doa_page.dart';
+import 'package:alquran_new/development/dev_dzikir/presentation/pages/dzikir_page.dart';
 import 'package:alquran_new/development/dzikir/screens/matsurat_screen.dart';
 import 'package:alquran_new/development/masjid_terdekat/presentation/pages/masjid_terdekat_page.dart';
 import 'package:alquran_new/development/murrotal/screens/detail_qari_screen.dart';
