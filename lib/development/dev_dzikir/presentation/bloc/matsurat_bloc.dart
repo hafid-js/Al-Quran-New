@@ -70,10 +70,9 @@ class MatsuratBloc extends Bloc<MatsuratEvent, MatsuratState> {
     if (counts[index] >= current.items[index].jumlah &&
         index < current.items.length - 1) {
       nextIndex = index + 1;
-
-      _progress.save(type, counts, index);
-      emit(current.copyWith(counts: counts, currentIndex: nextIndex));
     }
+     _progress.save(type, counts, nextIndex);
+      emit(current.copyWith(counts: counts, currentIndex: nextIndex));
   }
 
   void _onCardTap(CardTap event, Emitter<MatsuratState> emit) {

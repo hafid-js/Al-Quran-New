@@ -28,7 +28,7 @@ import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:alquran_new/core/services/injection_container.dart' as di;
 import 'package:alquran_new/core/services/dev_alquran_di.dart' as diDev;
-
+import 'package:alquran_new/core/services/dev_dzikir_di.dart' as diDzikir;
 
 void main() async {
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
@@ -67,7 +67,9 @@ void main() async {
   }
 
   try {
-    await NotificationService().initialize().timeout(const Duration(seconds: 10));
+    await NotificationService().initialize().timeout(
+      const Duration(seconds: 10),
+    );
   } catch (e) {
     debugPrint('NotificationService.init error: $e');
   }
@@ -83,17 +85,12 @@ void main() async {
     debugPrint('Settings init error: $e');
   }
 
-     diDev.initDevAlquran();
+  diDev.initDevAlquran();
+  diDzikir.initDevDzikir();
 
   _registerDependencies();
 
-
-
   di.init();
- 
-
-
-
 
   runApp(const MyApp());
 }
@@ -103,19 +100,21 @@ void _configureSystemUI() {
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
-  SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-    statusBarColor: Colors.transparent,
-    statusBarIconBrightness: Brightness.light,
-    systemNavigationBarColor: Colors.transparent,
-    systemNavigationBarIconBrightness: Brightness.light,
-  ));
+  SystemChrome.setSystemUIOverlayStyle(
+    SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: Brightness.light,
+      systemNavigationBarColor: Colors.transparent,
+      systemNavigationBarIconBrightness: Brightness.light,
+    ),
+  );
 }
 
 void _registerDependencies() {
   final dioClient = DioClient();
   Get.put(dioClient);
 
-    Get.put(NetworkController(), permanent: true);
+  Get.put(NetworkController(), permanent: true);
 
   final prayerTimeRemoteDataSource = PrayerTimeRemoteDataSourceImpl(dioClient);
 
@@ -136,9 +135,7 @@ void _registerDependencies() {
   Get.put(NotificationSettingsService());
 
   Get.put(
-    NotificationSettingsController(
-      Get.find<NotificationSettingsService>(),
-    ),
+    NotificationSettingsController(Get.find<NotificationSettingsService>()),
   );
 
   Get.put(BookmarkController(), permanent: true);
@@ -155,19 +152,24 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => FlutterNativeSplash.remove());
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => FlutterNativeSplash.remove(),
+    );
     _updateSystemUIOverlay();
   }
 
   void _updateSystemUIOverlay() {
     final isDark = Get.find<SettingsController>().modeSelected.value == 0;
-    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
-      systemNavigationBarColor: Colors.transparent,
-      systemNavigationBarIconBrightness:
-          isDark ? Brightness.light : Brightness.dark,
-    ));
+    SystemChrome.setSystemUIOverlayStyle(
+      SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+        systemNavigationBarColor: Colors.transparent,
+        systemNavigationBarIconBrightness: isDark
+            ? Brightness.light
+            : Brightness.dark,
+      ),
+    );
   }
 
   @override
@@ -177,7 +179,9 @@ class _MyAppState extends State<MyApp> {
     return Obx(() {
       final isDark = setting.modeSelected.value == 0;
 
-      WidgetsBinding.instance.addPostFrameCallback((_) => _updateSystemUIOverlay());
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _updateSystemUIOverlay(),
+      );
 
       return GetMaterialApp(
         debugShowCheckedModeBanner: false,
@@ -189,9 +193,9 @@ class _MyAppState extends State<MyApp> {
 
         builder: (context, child) {
           return MediaQuery(
-            data: MediaQuery.of(context).copyWith(
-              textScaler: TextScaler.noScaling,
-            ),
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: TextScaler.noScaling),
             child: child!,
           );
         },
