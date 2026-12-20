@@ -22,11 +22,10 @@ class BookmarkController extends GetxController {
   }
 
   void vibrate() async {
-  if (await Vibration.hasVibrator() ?? false) {
-    Vibration.vibrate(duration: 200);
+    if (await Vibration.hasVibrator()) {
+      Vibration.vibrate(duration: 200);
+    }
   }
-}
-
 
   void toggle(int surah, String arab, String nama, int ayat) async {
     final existing = DevHiveService.bookmarkBox.values
@@ -41,7 +40,7 @@ class BookmarkController extends GetxController {
           ..arabName = arab
           ..ayatNumber = ayat,
       );
-        vibrate();
+      vibrate();
 
       Get.snackbar(
         "Bookmark Ditambahkan",
@@ -53,7 +52,7 @@ class BookmarkController extends GetxController {
       );
     } else {
       await existing.first.delete();
-        vibrate();
+      vibrate();
 
       Get.snackbar(
         "Bookmark Dihapus",
@@ -63,7 +62,6 @@ class BookmarkController extends GetxController {
         backgroundColor: Colors.red,
         colorText: Colors.white,
       );
-
     }
     load();
   }
@@ -72,14 +70,11 @@ class BookmarkController extends GetxController {
     return bookmarks.any((e) => e.surahNumber == surah && e.ayatNumber == ayat);
   }
 
- void openBookmark(BookmarkModel bm) {
-  Get.to(
-    () => DetailSuratScreen(),
-    arguments: {
-      "surah": bm.surahNumber,
-      "ayat": bm.ayatNumber,
-    },
-    binding: BookmarkBinding()
-  );
-}
+  void openBookmark(BookmarkModel bm) {
+    Get.to(
+      () => DetailSuratScreen(),
+      arguments: {"surah": bm.surahNumber, "ayat": bm.ayatNumber},
+      binding: BookmarkBinding(),
+    );
+  }
 }

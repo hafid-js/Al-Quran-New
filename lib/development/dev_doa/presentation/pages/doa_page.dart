@@ -1,12 +1,9 @@
-
-
 import 'package:alquran_new/core/constants/app_colors.dart';
 import 'package:alquran_new/core/helpers/helper_functions.dart';
 import 'package:alquran_new/core/services/dev_alquran_di.dart';
 import 'package:alquran_new/development/dev_doa/presentation/bloc/doa_bloc.dart';
 import 'package:alquran_new/development/dev_doa/presentation/bloc/doa_event.dart';
 import 'package:alquran_new/development/dev_doa/presentation/bloc/doa_state.dart';
-import 'package:alquran_new/development/doa/controllers/doa_controller.dart';
 import 'package:alquran_new/development/pengaturan/controllers/settings_controller.dart';
 import 'package:alquran_new/development/dev_doa/domain/entities/doa.dart';
 import 'package:alquran_new/development/shared/widgets/common_app_bar.dart';
@@ -20,9 +17,7 @@ import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
 
 class DoaPage extends StatelessWidget {
-  const DoaPage({
-    super.key
-  });
+  const DoaPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -31,42 +26,39 @@ class DoaPage extends StatelessWidget {
       child: const _DoaView(),
     );
   }
-
 }
 
 class _DoaView extends StatefulWidget {
-    const _DoaView();
+  const _DoaView();
 
-    @override
-    State<_DoaView> createState() => _DoaViewState();
+  @override
+  State<_DoaView> createState() => _DoaViewState();
+}
+
+class _DoaViewState extends State<_DoaView> {
+  String _query = '';
+
+  Future<void> _onRefresh() async {
+    final bloc = context.read<DoaBloc>();
+    bloc.add(const DoaEvent.refresh());
+
+    try {
+      await bloc.stream
+          .firstWhere((state) => state is DoaLoaded || state is DoaFailure)
+          .timeout(const Duration(seconds: 20));
+    } catch (_) {
+      // kkosong
+    }
   }
 
-  class _DoaViewState extends State<_DoaView> {
-
-    String _query = '';
-
-      Future<void> _onRefresh() async {
-        final bloc = context.read<DoaBloc>();
-        bloc.add(const DoaEvent.refresh());
-
-        try {
-          await bloc.stream.firstWhere((state) => state is DoaLoaded || state is DoaFailure).timeout(const Duration(seconds: 20));
-        } catch (_) {
-          // kkosong
-        }
-      }
-
-  
   final SettingsController setting = Get.find<SettingsController>();
 
-    void _retry() {
+  void _retry() {
     context.read<DoaBloc>().add(const DoaEvent.fetch());
   }
 
-    @override
-    Widget build(BuildContext context) {
-      final isDark = Theme.of(context).brightness == Brightness.dark;
-      
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: CommonAppBar(
@@ -144,35 +136,35 @@ class _DoaView extends StatefulWidget {
 
                 Expanded(
                   child: RefreshIndicator(
-                    onRefresh: _onRefresh, child: BlocBuilder<DoaBloc, DoaState>(
+                    onRefresh: _onRefresh,
+                    child: BlocBuilder<DoaBloc, DoaState>(
                       builder: (context, state) {
                         return switch (state) {
                           DoaInitial() => _empty(
                             message: "Data Tidak Ditemukan",
-                            showRefresh: false
+                            showRefresh: false,
                           ),
                           DoaLoading() => _buildDoaShimmer(),
                           DoaFailure(:final message) => _empty(
                             message: message,
-                            showRefresh: true
+                            showRefresh: true,
                           ),
                           DoaLoaded(:final doas) => _buildDoaList(doas),
-                        DoaRefreshing(:final doas) => _buildDoaList(doas),
-
+                          DoaRefreshing(:final doas) => _buildDoaList(doas),
                         };
                       },
-                    ))
-                  )
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
         ],
       ),
     );
-    
-    }
+  }
 
-    Widget _buildDoaShimmer() {
+  Widget _buildDoaShimmer() {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     const subWidths = [160.0, 120.0, 140.0, 180.0];
     return ListView.builder(
@@ -225,7 +217,7 @@ class _DoaView extends StatefulWidget {
     );
   }
 
-    Widget _empty({required String message, required bool showRefresh}) {
+  Widget _empty({required String message, required bool showRefresh}) {
     return CommonEmptyWidget(
       message: message,
       showRefresh: showRefresh,
@@ -235,101 +227,97 @@ class _DoaView extends StatefulWidget {
     );
   }
 
-Widget _buildDoaList(List<Doa> doas) {
-  if (doas.isEmpty) {
-    return _empty(message: "Data Tidak Ditemukan", showRefresh: true);
+  Widget _buildDoaList(List<Doa> doas) {
+    if (doas.isEmpty) {
+      return _empty(message: "Data Tidak Ditemukan", showRefresh: true);
+    }
+
+    final query = _query.trim().toLowerCase();
+    final filtered = query.isEmpty
+        ? doas
+        : doas
+              .where(
+                (doa) =>
+                    doa.nama.toLowerCase().contains(query) ||
+                    doa.grup.toLowerCase().contains(query),
+              )
+              .toList();
+
+    if (filtered.isEmpty) {
+      return _empty(message: "Doa tidak ditemukan", showRefresh: false);
+    }
+
+    return ListView.builder(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      physics: const AlwaysScrollableScrollPhysics(),
+      itemCount: filtered.length,
+      itemBuilder: (context, index) => _buildDoaItem(filtered[index]),
+    );
   }
 
-  final query = _query.trim().toLowerCase();
-  final filtered = query.isEmpty
-      ? doas
-      : doas
-          .where(
-            (doa) =>
-                doa.nama.toLowerCase().contains(query) ||
-                doa.grup.toLowerCase().contains(query),
-          )
-          .toList();
+  Widget _buildDoaItem(Doa doa) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
-  if (filtered.isEmpty) {
-    return _empty(message: "Doa tidak ditemukan", showRefresh: false);
-  }
-
-  return ListView.builder(
-    padding: const EdgeInsets.symmetric(vertical: 8),
-    physics: const AlwaysScrollableScrollPhysics(),
-    itemCount: filtered.length,
-    itemBuilder: (context, index) => _buildDoaItem(filtered[index]),
-  );
-}
-
-
-
-    Widget _buildDoaItem(Doa doa) {
-  final isDark = Theme.of(context).brightness == Brightness.dark;
-
-  return GestureDetector(
-    onTap: () {
-      final selectedIndex = setting.fontSelected.value;
-      final fontFamily = fontArabs[selectedIndex]["title"];
-      _showDoaDetail(doa, fontFamily);
-    },
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-        decoration: BoxDecoration(
-          color: Theme.of(context).cardColor,
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Flexible(
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  OctagramBadge(
-                    number: "${doa.id}",
-                    numberColor: isDark ? AppColors.light : AppColors.dark,
-                  ),
-                  const SizedBox(width: 15),
-                  Flexible(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          doa.nama,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleSmall!
-                              .copyWith(fontSize: 14),
-                        ),
-                        Text(
-                          doa.grup,
-                          style: Theme.of(context).textTheme.labelSmall!.copyWith(
-                                color: isDark
-                                    ? AppColors.textPrimaryDark.withAlpha(120)
-                                    : null,
-                              ),
-                        ),
-                      ],
+    return GestureDetector(
+      onTap: () {
+        final selectedIndex = setting.fontSelected.value;
+        final fontFamily = fontArabs[selectedIndex]["title"];
+        _showDoaDetail(doa, fontFamily);
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+          decoration: BoxDecoration(
+            color: Theme.of(context).cardColor,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Flexible(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    OctagramBadge(
+                      number: "${doa.id}",
+                      numberColor: isDark ? AppColors.light : AppColors.dark,
                     ),
-                  ),
-                ],
+                    const SizedBox(width: 15),
+                    Flexible(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            doa.nama,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(
+                              context,
+                            ).textTheme.titleSmall!.copyWith(fontSize: 14),
+                          ),
+                          Text(
+                            doa.grup,
+                            style: Theme.of(context).textTheme.labelSmall!
+                                .copyWith(
+                                  color: isDark
+                                      ? AppColors.textPrimaryDark.withAlpha(120)
+                                      : null,
+                                ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
-    ),
-  );
-}
-  
-
+    );
+  }
 
   void _showDoaDetail(doa, String fontFamily) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -453,12 +441,4 @@ Widget _buildDoaList(List<Doa> doas) {
       },
     );
   }
-
-    
-  }
-
-
-  
-
-
-  
+}

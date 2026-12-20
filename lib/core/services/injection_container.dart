@@ -1,5 +1,3 @@
-
-
 import 'package:alquran_new/development/masjid_terdekat/data/datasources/masjid_remote_datasource.dart';
 import 'package:alquran_new/development/masjid_terdekat/data/repositories/masjid_repository_impl.dart';
 import 'package:alquran_new/development/masjid_terdekat/domain/repositories/masjid_repository.dart';
@@ -15,12 +13,12 @@ void init() {
 
   sl.registerLazySingleton(() => GetMasjidsTerdekat(sl()));
 
-  sl.registerLazySingleton<MasjidRepository> (
-    () => MasjidRepositoryImpl(remoteDatasource: sl())
+  sl.registerLazySingleton<MasjidRepository>(
+    () => MasjidRepositoryImpl(remoteDatasource: sl()),
   );
 
-  sl.registerLazySingleton<MasjidRemoteDatasource> (
-    () => MasjidRemoteDatasourceImpl(client: sl())
+  sl.registerLazySingleton<MasjidRemoteDatasource>(
+    () => MasjidRemoteDatasourceImpl(client: sl()),
   );
 
   // Timeout wajib ada, kalau tidak request yang menggantung akan membuat

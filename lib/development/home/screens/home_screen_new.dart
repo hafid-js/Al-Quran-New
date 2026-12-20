@@ -5,14 +5,12 @@ import 'package:alquran_new/core/constants/app_colors.dart';
 import 'package:alquran_new/core/helpers/helper_functions.dart';
 import 'package:alquran_new/core/helpers/responsive_helper.dart';
 import 'package:alquran_new/core/widgets/tap_scale_widget.dart';
-import 'package:alquran_new/development/alquran/screens/alquran_screen_new.dart';
 import 'package:alquran_new/development/dev_alquran/presentation/pages/alquran_page.dart';
+import 'package:alquran_new/development/dev_alquran_new/presentation/screens/alquran_screen.dart';
 import 'package:alquran_new/development/dev_doa/presentation/pages/doa_page.dart';
-import 'package:alquran_new/development/dev_dzikir/presentation/pages/dzikir_page.dart';
 import 'package:alquran_new/development/dzikir/screens/matsurat_screen.dart';
 import 'package:alquran_new/development/masjid_terdekat/presentation/pages/masjid_terdekat_page.dart';
 import 'package:alquran_new/development/murrotal/screens/detail_qari_screen.dart';
-import 'package:alquran_new/development/doa/screens/doa_screen.dart';
 import 'package:alquran_new/development/ibadah/ibadah_screen.dart';
 import 'package:flutter_islamic_icons/flutter_islamic_icons.dart';
 import 'package:get_storage/get_storage.dart';
@@ -33,7 +31,6 @@ import 'package:hijri/hijri_calendar.dart';
 import 'package:intl/intl.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
-import 'package:alquran_new/binding/doa_binding.dart';
 import 'package:wolt_modal_sheet/wolt_modal_sheet.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:carousel_slider/carousel_slider.dart';
@@ -67,22 +64,14 @@ final List<Map<String, dynamic>> menus = [
   //   "page": () => const AlquranScreenNew(),
   //   "binding": SurahBinding(),
   // },
-   {
-    "title": "Quran",
+  {"title": "Quran", "icon": Iconsax.book_1, "page": () => const AlquranPage()},
+  {
+    "title": "AlquranNew",
     "icon": Iconsax.book_1,
-    "page": () => const AlquranPage(),
+    "page": () => const AlquranScreen(),
+    // "binding": DoaBinding(),
   },
-  // {
-  //   "title": "Doa",
-  //   "icon": Iconsax.note_1,
-  //   "page": () => const DoaScreen(),
-  //   "binding": DoaBinding(),
-  // },
-   {
-    "title": "Doa",
-    "icon": Iconsax.note_1,
-    "page": () => const DoaPage(),
-  },
+  {"title": "Doa", "icon": Iconsax.note_1, "page": () => const DoaPage()},
   {
     "title": "Kiblat",
     "icon": Iconsax.gps,
@@ -167,8 +156,9 @@ class _HomeScreenNewState extends State<HomeScreenNew>
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Shimmer.fromColors(
       baseColor: isDark ? const Color(0xFF263238) : const Color(0xFFE3E7EC),
-      highlightColor:
-          isDark ? const Color(0xFF3A464F) : const Color(0xFFF4F6F9),
+      highlightColor: isDark
+          ? const Color(0xFF3A464F)
+          : const Color(0xFFF4F6F9),
       child: ShimmerBox(width: width, height: height),
     );
   }
@@ -276,8 +266,10 @@ class _HomeScreenNewState extends State<HomeScreenNew>
         toolbarHeight: 0,
       ),
       body: RefreshIndicator(
-               backgroundColor: isDark ? Theme.of(context).cardColor : AppColors.primary,
-          color: AppColors.secondary,
+        backgroundColor: isDark
+            ? Theme.of(context).cardColor
+            : AppColors.primary,
+        color: AppColors.secondary,
         onRefresh: () => controller.fetchPrayerTimes(),
         child: LayoutBuilder(
           builder: (context, constraints) {
@@ -401,7 +393,9 @@ class _HomeScreenNewState extends State<HomeScreenNew>
                                     hijri != null
                                         ? Text(
                                             "${hijri.longMonthName} ${hijri.hDay}, ${hijri.hYear} H",
-                                            style: TextStyle(color: Colors.white),
+                                            style: TextStyle(
+                                              color: Colors.white,
+                                            ),
                                           )
                                         : _shimmerLine(width: 180),
                                     SizedBox(height: 8),
@@ -439,8 +433,7 @@ class _HomeScreenNewState extends State<HomeScreenNew>
                                       TextSpan(
                                         children: [
                                           TextSpan(
-                                            text:
-                                                "akan tiba dalam ",
+                                            text: "akan tiba dalam ",
                                             style: TextStyle(
                                               color: Colors.white,
                                             ),
@@ -562,7 +555,8 @@ class _HomeScreenNewState extends State<HomeScreenNew>
                                           (menu) =>
                                               _showAllMenus ||
                                               (menu["title"] != "Dzikir" &&
-                                                  menu["title"] != "Bookmark" && menu["title"] != "Hijriah"),
+                                                  menu["title"] != "Bookmark" &&
+                                                  menu["title"] != "Hijriah"),
                                         )
                                         .map(
                                           (menu) => _MenuItemWidget(
@@ -685,7 +679,7 @@ class _HomeScreenNewState extends State<HomeScreenNew>
                                       StepProgressIndicator(
                                         totalSteps: max(
                                           2,
-                                          _ibadahProgress.$2 * 2 +10,
+                                          _ibadahProgress.$2 * 2 + 10,
                                         ),
                                         currentStep: _ibadahProgress.$1 > 0
                                             ? _ibadahProgress.$1 * 2 + 10
@@ -922,8 +916,7 @@ class _MurrotalContentState extends State<MurrotalContent> {
                       .where((s) => s.audioFull.containsKey(qariKey))
                       .toList();
                   if (available.isEmpty) return null;
-                  final surah = available[
-                      random.nextInt(available.length)];
+                  final surah = available[random.nextInt(available.length)];
                   return _CarouselItem(surah: surah, qariIndex: qariIndex);
                 },
               ).whereType<_CarouselItem>().toList();
@@ -962,7 +955,7 @@ class _MurrotalContentState extends State<MurrotalContent> {
                                 color: AppColors.primary,
                                 width: 30,
                               ),
-                            ), 
+                            ),
                           ),
                         ),
                         CarouselSlider(

@@ -20,6 +20,8 @@ class DioClient {
     // );
   }
 
+  Dio get dio => _dio;
+
   Future<Result<Response>> get(
     String path, {
     Map<String, dynamic>? queryParams,
@@ -31,7 +33,9 @@ class DioClient {
       final response = await _dio.get(
         fullPath,
         queryParameters: queryParams,
-        options: responseType != null ? Options(responseType: responseType) : null,
+        options: responseType != null
+            ? Options(responseType: responseType)
+            : null,
       );
       return Success(response);
     } on DioException catch (e) {
@@ -46,10 +50,7 @@ class DioClient {
   }) async {
     try {
       final fullPath = customBaseUrl != null ? '$customBaseUrl$path' : path;
-      final response = await _dio.post(
-        fullPath,
-        data: data,
-      );
+      final response = await _dio.post(fullPath, data: data);
       return Success(response);
     } on DioException catch (e) {
       return Failure(_mapDioError(e));

@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:alquran_new/core/constants/app_colors.dart';
 import 'package:alquran_new/core/services/injection_container.dart';
-import 'package:alquran_new/core/widgets/loading.dart';
 import 'package:alquran_new/core/widgets/maps_loading.dart';
 import 'package:alquran_new/development/home/controllers/prayer_time_controller.dart';
 import 'package:alquran_new/development/masjid_terdekat/domain/entities/masjid.dart';
@@ -228,11 +227,11 @@ class _MasjidViewState extends State<MasjidView> {
         listener: (context, state) {
           state.maybeWhen(
             loaded: (masjids, userPosition) {
-              if(masjids.isNotEmpty) {
+              if (masjids.isNotEmpty) {
                 _mapController?.animateCamera(
                   CameraUpdate.newLatLngZoom(
                     LatLng(userPosition.latitude, userPosition.longitude),
-                    _getZoomLevel(_selectedRadius)
+                    _getZoomLevel(_selectedRadius),
                   ),
                 );
               }
@@ -242,40 +241,42 @@ class _MasjidViewState extends State<MasjidView> {
             //     SnackBar(content: Text('Gagal memuat masjidd: $message'))
             //   );
             // },
-            orElse: () {}
+            orElse: () {},
           );
         },
         builder: (context, state) {
-
           state.maybeWhen(
             loaded: (masjids, userPosition) {
-              _lastLoaded = MasjidLoaded(masjids: masjids, userPosition: userPosition);
+              _lastLoaded = MasjidLoaded(
+                masjids: masjids,
+                userPosition: userPosition,
+              );
             },
-            orElse: () {}
+            orElse: () {},
           );
 
           final data = state.maybeWhen(
-            loaded: (masjids, userPosition) => MasjidLoaded(masjids: masjids, userPosition: userPosition),
-            orElse: () => _lastLoaded
+            loaded: (masjids, userPosition) =>
+                MasjidLoaded(masjids: masjids, userPosition: userPosition),
+            orElse: () => _lastLoaded,
           );
 
           if (data == null) {
             return state.maybeWhen(
               error: (message) => _buildErrorView(message),
               orElse: () {
-                if(_locationError != null) {
+                if (_locationError != null) {
                   return _buildErrorView(_locationError!);
                 }
                 return MapsLoading();
-              }
+              },
             );
           }
 
           final isRefreshing = state.maybeWhen(
             loading: () => true,
-            orElse: () => false
+            orElse: () => false,
           );
-          
 
           Set<Marker> markers = data.masjids.map((masjid) {
             final isSelected = _selectedMasjid?.id == masjid.id;
@@ -322,7 +323,6 @@ class _MasjidViewState extends State<MasjidView> {
                   });
                 },
               ),
-
 
               Positioned(
                 top: 16,
@@ -599,16 +599,16 @@ class _MasjidViewState extends State<MasjidView> {
                 foregroundColor: Colors.white,
               ),
               icon: Icon(Iconsax.refresh),
-             label: _isResolvingLocation
-    ? const SizedBox(
-        width: 18,
-        height: 18,
-        child: CircularProgressIndicator(
-          strokeWidth: 2,
-          color: Colors.white,
-        ),
-      )
-    : const Text('Coba Lagi'),
+              label: _isResolvingLocation
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
+                    )
+                  : const Text('Coba Lagi'),
             ),
           ],
         ),

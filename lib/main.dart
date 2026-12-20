@@ -1,3 +1,4 @@
+import 'package:alquran_new/core/di/injection.dart';
 import 'package:alquran_new/core/network/dio_client.dart';
 import 'package:alquran_new/core/network/network_controller.dart';
 import 'package:alquran_new/core/services/notification_service.dart';
@@ -87,6 +88,8 @@ void main() async {
 
   diDev.initDevAlquran();
   diDzikir.initDevDzikir();
+
+  setupDependencies();
 
   _registerDependencies();
 

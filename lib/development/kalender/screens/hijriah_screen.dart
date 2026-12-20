@@ -1,5 +1,4 @@
 import 'package:alquran_new/core/constants/app_colors.dart';
-import 'package:alquran_new/core/helpers/helper_functions.dart';
 import 'package:alquran_new/core/helpers/responsive_helper.dart';
 import 'package:alquran_new/development/kalender/hijri_calendar/islamic_hijri_calendar.dart';
 import 'package:alquran_new/development/shared/widgets/common_app_bar.dart';
@@ -15,9 +14,13 @@ class HijriahScreen extends StatelessWidget {
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: CommonAppBar(
         title: "Kalender Islam",
-        titleColor: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
-        backIconColor:isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
-              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        titleColor: isDark
+            ? AppColors.textPrimaryDark
+            : AppColors.textPrimaryLight,
+        backIconColor: isDark
+            ? AppColors.textPrimaryDark
+            : AppColors.textPrimaryLight,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         surfaceTintColor: Theme.of(context).scaffoldBackgroundColor,
       ),
       body: SingleChildScrollView(

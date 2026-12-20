@@ -5,7 +5,6 @@ class AppTextTheme {
   AppTextTheme._();
 
   static TextTheme lightTextTheme = TextTheme(
-
     /// HEADLINE
     headlineMedium: TextStyle(
       fontSize: 24,
@@ -33,19 +32,13 @@ class AppTextTheme {
     ),
 
     /// BODY
-    bodyLarge: TextStyle(
-      fontSize: 16,
-      color: AppColors.textPrimaryLight,
-    ),
+    bodyLarge: TextStyle(fontSize: 16, color: AppColors.textPrimaryLight),
 
-    bodyMedium: TextStyle(
-      fontSize: 14,
-      color: AppColors.textSecondaryLight,
-    ),
+    bodyMedium: TextStyle(fontSize: 14, color: AppColors.textSecondaryLight),
 
-     labelSmall: TextStyle(
+    labelSmall: TextStyle(
       fontSize: 12,
-        //  fontWeight: FontWeight.w500,
+      //  fontWeight: FontWeight.w500,
       color: AppColors.primary,
     ),
 
@@ -64,7 +57,6 @@ class AppTextTheme {
   );
 
   static TextTheme darkTextTheme = TextTheme(
-
     /// HEADLINE
     headlineMedium: TextStyle(
       fontSize: 24,
@@ -91,26 +83,16 @@ class AppTextTheme {
     ),
 
     /// BODY
-    bodyLarge: TextStyle(
-      fontSize: 16,
-      color: AppColors.textPrimaryDark,
-    ),
+    bodyLarge: TextStyle(fontSize: 16, color: AppColors.textPrimaryDark),
 
-    bodyMedium: TextStyle(
-      fontSize: 14,
-      color: AppColors.textSecondaryDark,
-    ),
+    bodyMedium: TextStyle(fontSize: 14, color: AppColors.textSecondaryDark),
 
     /// LABEL
-     labelSmall:  TextStyle(
-      fontSize: 12,
-      color: AppColors.textPrimaryDark,
-    ),
+    labelSmall: TextStyle(fontSize: 12, color: AppColors.textPrimaryDark),
 
-
-     labelMedium: TextStyle(
+    labelMedium: TextStyle(
       fontSize: 14,
-            fontWeight: FontWeight.w300,
+      fontWeight: FontWeight.w300,
       color: AppColors.textSecondaryDark,
     ),
 
