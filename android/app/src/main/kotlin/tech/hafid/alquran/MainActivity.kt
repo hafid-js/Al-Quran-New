@@ -1,4 +1,4 @@
-package com.hafidtech.alquran
+package com.hafidtech.albarokah
 
 import android.app.AlarmManager
 import android.app.NotificationManager
@@ -13,9 +13,9 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
-    private val VOLUME_CHANNEL = "com.hafidtech.alquran/volume"
-    private val ADZAN_CHANNEL = "com.hafidtech.alquran/adzan"
-    private val NAVIGATE_CHANNEL = "com.hafidtech.alquran/navigate"
+    private val VOLUME_CHANNEL = "com.hafidtech.albarokah/volume"
+    private val ADZAN_CHANNEL = "com.hafidtech.albarokah/adzan"
+    private val NAVIGATE_CHANNEL = "com.hafidtech.albarokah/navigate"
 
     private var pendingNavigateToAdzan = false
 

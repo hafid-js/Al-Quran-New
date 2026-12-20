@@ -1,4 +1,4 @@
-package com.hafidtech.alquran
+package com.hafidtech.albarokah
 
 import android.app.NotificationChannel
 import android.app.NotificationManager

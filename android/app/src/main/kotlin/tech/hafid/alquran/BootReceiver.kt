@@ -1,4 +1,4 @@
-package com.hafidtech.alquran
+package com.hafidtech.albarokah
 
 import android.app.AlarmManager
 import android.app.PendingIntent

@@ -25,7 +25,7 @@ val googleMapsApiKey: String =
         ?: ""
 
 android {
-    namespace = "com.hafidtech.alquran"
+    namespace = "com.hafidtech.albarokah"
     compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
@@ -42,7 +42,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.hafidtech.alquran"
+        applicationId = "com.hafidtech.albarokah"
         minSdk = 24
         targetSdk = 36
         versionCode = 21 

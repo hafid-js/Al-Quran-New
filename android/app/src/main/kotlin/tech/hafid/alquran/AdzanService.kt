@@ -1,4 +1,4 @@
-package com.hafidtech.alquran
+package com.hafidtech.albarokah
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -24,7 +24,7 @@ class AdzanService : Service() {
         const val CHANNEL_ID = "adzan_foreground_channel"
         const val NOTIFICATION_ID = 1001
         const val TAG = "AdzanService"
-        const val ACTION_STOP = "com.hafidtech.alquran.ACTION_STOP_ADZAN"
+        const val ACTION_STOP = "com.hafidtech.albarokah.ACTION_STOP_ADZAN"
 
         var isPlaying = false
             private set

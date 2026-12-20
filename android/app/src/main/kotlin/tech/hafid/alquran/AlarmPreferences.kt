@@ -1,4 +1,4 @@
-package com.hafidtech.alquran
+package com.hafidtech.albarokah
 
 import android.content.Context
 import android.content.SharedPreferences
